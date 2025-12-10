@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cancer Prediction — Input Form</title>
+  <style>
+    :root{
+      --bg:#f6f7fb; --card:#fff; --muted:#6b7280; --accent:#4f46e5;
+      --radius:12px; --gap:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#111827;
+      padding:24px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 6px 30px rgba(16,24,40,0.06);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:0;
+    }
+
+    /* left column */
+    .left {
+      border-right:1px solid #eef2ff;
+      padding:22px;
+      min-height:520px;
+    }
+    .title { font-size:20px; font-weight:700; margin-bottom:6px; }
+    .subtitle { color:var(--muted); font-size:13px; margin-bottom:12px; }
+
+   .sketch {
+  width: 100%;
+  height: auto;            /* auto height so both images fit */
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;  /* 🔥 vertical layout */
+  gap: 10px;               /* space between images */
+  align-items: center;     /* center horizontally */
+}
+
+.sketch img {
+  width: 100%;             /* images fill width */
+  height: auto;            /* maintain aspect ratio */
+  object-fit: contain;     /* 🔥 show full image without cutting */
+  border-radius: 6px;
+}
+
+
+
+
+    .tips { font-size:13px; color:var(--muted); }
+    .tips ul { margin:8px 0 0 18px; color:var(--muted); }
+
+    /* right column: form */
+    .right {
+      padding:22px;
+    }
+
+    form { display:flex; flex-direction:column; gap:14px; }
+
+    .grid-2 {
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:12px;
+    }
+
+    label { display:block; font-size:13px; color:#374151; margin-bottom:6px; font-weight:600; }
+    input[type="text"], input[type="number"], select {
+      width:100%;
+      padding:9px 10px;
+      border:1px solid #e6e6e9;
+      border-radius:8px;
+      font-size:14px;
+      outline:none;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+      border-color:var(--accent);
+      box-shadow:0 0 0 4px rgba(79,70,229,0.06);
+    }
+
+    .field { margin-bottom:4px; }
+
+    .row-between {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .controls { display:flex; gap:10px; }
+    .btn {
+      padding:10px 14px;
+      border-radius:8px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn-primary { background:var(--accent); color:white; }
+    .btn-ghost { background:#eef2ff; color:var(--accent); }
+
+    .preview {
+      background:#fbfbfe;
+      border-radius:8px;
+      padding:10px;
+      font-family:monospace;
+      font-size:12px;
+      color:#111827;
+      max-height:180px;
+      overflow:auto;
+      border:1px solid #f0f0ff;
+    }
+
+    /* responsive */
+    @media (max-width:900px){
+      .container{ grid-template-columns: 1fr; }
+      .left{ border-right:0; border-bottom:1px solid #eef2ff; }
+      .sketch{ height:220px; }
+      .grid-2{ grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <aside class="left" aria-label="Sketch and notes">
+      <div class="title">Cancer Prediction — Input Form</div>
+      <div class="subtitle">Fill the patient's details and choose an algorithm</div>
+
+      <div class="sketch" title="Hand-drawn layout">
+        <!-- IMAGE: path from your upload environment -->
+          <img src=" https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00521-023-09005-x/MediaObjects/521_2023_9005_Fig6_HTML.png
+" alt="hand drawn layout" />
+
+        <img src="https://www.mdpi.com/onco/onco-05-00029/article_deploy/html/images/onco-05-00029-g002.png" alt="hand drawn layout_" />
+
+
+
+
+      </div>
+
+      <div class="tips">
+        <div><strong>Tips</strong></div>
+        <ul>
+          <li>Binary fields accept 0 or 1 (No / Yes).</li>
+          <li>Energy & Oxygen accept numeric range values (example 95).</li>
+          <li>Pick algorithm before clicking Predict.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="right">
+
+     <form id="predForm" action="/predict" method="POST" autocomplete="off" novalidate>
+
+        <div class="grid-2">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Enter name" />
+          </div>
+          <div>
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" placeholder="Age" min="0" />
+          </div>
+
+          <div>
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="smoking">Smoking (0/1)</label>
+            <select id="smoking" name="smoking">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <!-- repeated binary fields -->
+          <div>
+            <label for="fingerDiscoloration">Finger discoloration (0/1)</label>
+            <select id="fingerDiscoloration" name="fingerDiscoloration">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mentalStress">Mental stress (0/1)</label>
+            <select id="mentalStress" name="mentalStress">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="exposureToPollution">Exposure to pollution (0/1)</label>
+            <select id="exposureToPollution" name="exposureToPollution">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="longTermIllness">Long-term illness (0/1)</label>
+            <select id="longTermIllness" name="longTermIllness">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+
+         
+
+           <div>
+            <label for="energyLevel">Energy level (example: 95)</label>
+            <input id="energyLevel" name="energyLevel" type="number" min="0" max="100" value="95" />
+          </div>
+
+          <div>
+            <label for="immuneWeakness">Immune weakness (0/1)</label>
+            <select id="immuneWeakness" name="immuneWeakness">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="breathingIssue">Breathing issue (0/1)</label>
+            <select id="breathingIssue" name="breathingIssue">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="alcoholConsumption">Alcohol consumption (0/1)</label>
+            <select id="alcoholConsumption" name="alcoholConsumption">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="throatDiscomfort">Throat discomfort (0/1)</label>
+            <select id="throatDiscomfort" name="throatDiscomfort">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="oxygenSaturation">Oxygen saturation (example: 95)</label>
+            <input id="oxygenSaturation" name="oxygenSaturation" type="number" min="0" max="100" value="95" />
+          </div>
+
+          <div>
+            <label for="chestTightness">Chest tightness (0/1)</label>
+            <select id="chestTightness" name="chestTightness">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="familyHistory">Family history (0/1)</label>
+            <select id="familyHistory" name="familyHistory">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="smokingFamilyHistory">Smoking family history (0/1)</label>
+            <select id="smokingFamilyHistory" name="smokingFamilyHistory">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="lStressImmune">L-stress / Immune (0/1)</label>
+            <select id="lStressImmune" name="lStressImmune">
+              <option value="0">0 - No</option>
+              <option value="1">1 - Yes</option>
+            </select>
+          </div>
+
+         
+
+        </div><!-- end grid-2 -->
+
+        <div class="row-between" style="margin-top:8px;">
+          <div style="display:flex; gap:12px; align-items:center;">
+            <label style="margin-bottom:0; font-weight:700; font-size:13px;">Algorithm</label>
+            <select id="algorithm" name="algorithm" style="padding:8px 10px; border-radius:8px;">
+              <option value="logistic">Logistic</option>
+              <!-- <option value="bagging">Bagging</option>
+              <option value="decision_tree">Decision Tree</option> -->
+            </select>
+          </div>   
+
+          <div class="controls">
+            <button type="button" id="copyBtn" class="btn btn-ghost">Copy JSON</button>
+            <button type="submit" class="btn btn-primary">Predict</button>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-weight:700; font-size:13px;">Preview JSON</label>
+          <div id="preview" class="preview">{ }</div>
+        </div>
+
+        {% if prediction_text %}
+  <div style="margin-top:16px; padding:12px; border-radius:8px;
+              background:#ecfdf3; color:#166534; font-weight:600;">
+    {{ prediction_text }}
+  </div>
+{% endif %}
+
+
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // basic JS to collect values, preview JSON and copy
+    (function(){
+      const form = document.getElementById('predForm');
+      const preview = document.getElementById('preview');
+      const copyBtn = document.getElementById('copyBtn');
+
+      function collectData(){
+        const fd = new FormData(form);
+        const obj = {};
+        for(const [k,v] of fd.entries()){
+          // normalize numeric-ish inputs to numbers where appropriate
+          if(['age','energyLevel','oxygenSaturation'].includes(k) && v !== ''){
+            const n = Number(v);
+            obj[k] = isNaN(n) ? v : n;
+          } else {
+            obj[k] = v;
+          }
+        }
+        return obj;
+      }
+
+      function updatePreview(){
+        const data = collectData();
+        preview.textContent = JSON.stringify(data, null, 2);
+      }
+
+      // attach listeners to all inputs to update live preview
+      Array.from(form.querySelectorAll('input,select')).forEach(el=>{
+        el.addEventListener('input', updatePreview);
+      });
+
+      // initial preview
+      updatePreview();
+
+      // copy JSON
+      copyBtn.addEventListener('click', ()=>{
+        const text = preview.textContent;
+        navigator.clipboard?.writeText(text).then(()=>{
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(()=> copyBtn.textContent = 'Copy JSON', 1200);
+        }).catch(()=> alert('Copy failed — use ctrl+c'));
+      });
+
+//     form.addEventListener('submit', ()=>{
+//    <form id="predForm" action="/predict" method="POST"/>
+
+// });
+
+
+    })();
+  </script>
+</body>
+</html>
